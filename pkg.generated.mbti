@@ -1,0 +1,42 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "HaozeLiu1/spanledger"
+
+import {
+  "moonbitlang/core/debug",
+}
+
+// Values
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror BoundsError {
+  InvalidBounds(Int64, Int64)
+}
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub struct Span {
+  start : Int64
+  end : Int64
+}
+pub fn Span::contains(Self, Int64) -> Bool
+pub fn Span::length(Self) -> Int64
+pub fn Span::new(Int64, Int64) -> Self raise BoundsError
+
+#derive(Eq)
+pub struct SpanSet {
+  // private fields
+}
+pub fn SpanSet::add(Self, Span) -> Self
+pub fn SpanSet::contains(Self, Int64) -> Bool
+pub fn SpanSet::covered_length(Self) -> Int64
+pub fn SpanSet::empty() -> Self
+pub fn SpanSet::from_sorted(Array[Span]) -> Self?
+pub fn SpanSet::gaps(Self, Span) -> Array[Span]
+pub fn SpanSet::iter(Self) -> Iter[Span]
+pub fn SpanSet::iter_gaps(Self, Span) -> Iter[Span]
+pub fn SpanSet::remove(Self, Span) -> Self
+
+// Type aliases
+
+// Traits
