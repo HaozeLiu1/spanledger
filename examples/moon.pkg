@@ -1,0 +1,6 @@
+import {
+  "HaozeLiu1/spanledger" @spans,
+  "HaozeLiu1/spanledger/transfer",
+}
+
+pkgtype(kind: "executable")
