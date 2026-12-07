@@ -23,3 +23,5 @@ jobs:
       - run: moon test --target js
       - run: moon run examples
       - run: moon package
+      - name: Test the packaged README example in a downstream module
+        run: python3 .github/scripts/test_packaged_example.py _build/publish/*.zip

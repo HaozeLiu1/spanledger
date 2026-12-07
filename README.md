@@ -22,13 +22,13 @@ moon test --target js
 
 ## 接入自己的模块
 
-在同一 MoonBit 工作区中可以直接引用本模块。使用仓库中的源码时，在应用的 `moon.mod` 中声明依赖 `import { "HaozeLiu1/spanledger@0.1.0" }`，再把应用和本库纳入同一个 `moon.work`。在应用包的 `moon.pkg` 中导入两个包。
+在同一 MoonBit 工作区中可以直接引用本模块。使用仓库中的源码时，在应用的 `moon.mod` 中声明依赖 `import { "HaozeLiu1/spanledger@0.1.0" }`，再把应用和本库纳入同一个 `moon.work`。以下示例只在测试中调用库，因此在应用的 `moon.pkg` 中为测试导入两个包。应用代码也要调用库时，去掉 `for "test"` 即可。
 
 ```moonbit
 import {
   "HaozeLiu1/spanledger" @spans,
   "HaozeLiu1/spanledger/transfer",
-}
+} for "test"
 ```
 
 把下面的测试放进应用包的 `resume_test.mbt`，运行 `moon test`。区间左闭右开，两端都是非负的 64 位整数。
